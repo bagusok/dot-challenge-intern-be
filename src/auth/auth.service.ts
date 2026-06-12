@@ -2,26 +2,28 @@ import { BadRequestException, Injectable } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { JwtService } from '@nestjs/jwt';
 import * as bcrypt from 'bcrypt';
+import { eq, or } from 'drizzle-orm';
 import { JwtPayload } from 'src/common/types/jwt.type';
 import { ApiResponse } from 'src/common/utils/api-response';
-import { PrismaService } from 'src/prisma/prisma.service';
+import { DatabaseService } from 'src/database/database.service';
+import { users } from 'src/database/schema';
 import { LoginDto } from './dto/login.dto';
 import { RegisterDto } from './dto/register.dto';
 
 @Injectable()
 export class AuthService {
   constructor(
-    private readonly prismaService: PrismaService,
+    private readonly databaseService: DatabaseService,
     private readonly jwtService: JwtService,
     private readonly configService: ConfigService,
   ) {}
 
   async register(data: RegisterDto) {
-    const user = await this.prismaService.users.findFirst({
-      where: {
-        OR: [{ email: data.email }, { username: data.username }],
-      },
-    });
+    const user = await this.databaseService.db
+      .select()
+      .from(users)
+      .where(or(eq(users.email, data.email), eq(users.username, data.username)))
+      .get();
 
     if (user) {
       throw new BadRequestException('Email or username already exists');
@@ -29,24 +31,25 @@ export class AuthService {
 
     const hashPassword = bcrypt.hashSync(data.password, 10);
 
-    await this.prismaService.users.create({
-      data: {
+    await this.databaseService.db
+      .insert(users)
+      .values({
         name: data.name,
         email: data.email,
         password: hashPassword,
         username: data.username,
-      },
-    });
+      })
+      .run();
 
     return ApiResponse.success(null, 'User registered successfully');
   }
 
   async login(data: LoginDto) {
-    const user = await this.prismaService.users.findFirst({
-      where: {
-        email: data.email,
-      },
-    });
+    const user = await this.databaseService.db
+      .select()
+      .from(users)
+      .where(eq(users.email, data.email))
+      .get();
 
     if (!user) {
       throw new BadRequestException('Invalid email or password');

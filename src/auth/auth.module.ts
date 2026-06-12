@@ -1,7 +1,7 @@
 import { Module } from '@nestjs/common';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { JwtModule } from '@nestjs/jwt';
-import { PrismaModule } from '../prisma/prisma.module';
+import { DatabaseModule } from '../database/database.module';
 import { AuthController } from './auth.controller';
 import { AuthGuard } from './auth.guard';
 import { AuthService } from './auth.service';
@@ -17,7 +17,7 @@ import { AuthService } from './auth.service';
         signOptions: { expiresIn: '12h' },
       }),
     }),
-    PrismaModule,
+    DatabaseModule,
   ],
   controllers: [AuthController],
   providers: [AuthService, AuthGuard],

@@ -4,6 +4,7 @@ import {
   ExceptionFilter,
   HttpException,
   HttpStatus,
+  Logger,
 } from '@nestjs/common';
 import { Response } from 'express';
 
@@ -14,6 +15,8 @@ type HttpExceptionResponseBody = {
 
 @Catch()
 export class HttpExceptionFilter implements ExceptionFilter {
+  private readonly logger = new Logger(HttpExceptionFilter.name);
+
   catch(exception: unknown, host: ArgumentsHost): void {
     const ctx = host.switchToHttp();
     const response = ctx.getResponse<Response>();
@@ -28,6 +31,13 @@ export class HttpExceptionFilter implements ExceptionFilter {
       : 'Internal server error';
 
     const normalized = this.normalizeExceptionResponse(exceptionResponse);
+
+    if (!isHttpException) {
+      const error =
+        exception instanceof Error ? exception : new Error(String(exception));
+
+      this.logger.error(error.message, error.stack);
+    }
 
     response.status(status).json({
       success: false,
