@@ -23,6 +23,7 @@ Kenapa saya pilih pattern ini:
 4. **Mudah testing**: Karena logic terpisah di service, test unit dan e2e lebih gampang dibuat.
 5. **Cocok untuk belajar dan production awal**: Tidak terlalu rumit, tapi tetap mengikuti praktik yang baik di NestJS.
 
+<<<<<<< Updated upstream
 ## Project setup
 
 ```bash
@@ -31,6 +32,36 @@ $ npm run db:migrate
 ```
 
 ## Compile and run the project
+=======
+## Project setup
+
+```bash
+$ npm install
+$ npm run db:migrate
+```
+
+## API Endpoints
+
+Dokumentasi interaktif tersedia di `/reference`.
+
+| Method | Endpoint | Auth | Kegunaan |
+| --- | --- | --- | --- |
+| GET | `/` | Tidak | Mengecek aplikasi berjalan. |
+| POST | `/auth/register` | Tidak | Mendaftarkan user baru. |
+| POST | `/auth/login` | Tidak | Login user dan mendapatkan JWT token. |
+| GET | `/users/me` | Ya | Mengambil profil user yang sedang login. |
+| POST | `/questions` | Ya | Membuat pertanyaan baru milik user. |
+| GET | `/questions` | Ya | Mengambil daftar pertanyaan milik user. |
+| GET | `/questions/:questionId` | Tidak | Mengambil detail pertanyaan publik untuk halaman kirim pesan. |
+| PATCH | `/questions/:questionId` | Ya | Mengubah pertanyaan milik user. |
+| DELETE | `/questions/:questionId` | Ya | Menonaktifkan pertanyaan milik user. |
+| GET | `/messages` | Ya | Mengambil inbox pesan anonim. Bisa difilter dengan `questionId`, `page`, `limit`, dan `sortBy`. |
+| POST | `/messages/:receiverUsername/questions/:questionId` | Tidak | Mengirim pesan anonim ke pertanyaan milik user tertentu. |
+| GET | `/messages/:messageId` | Ya | Mengambil detail pesan milik user. |
+| DELETE | `/messages/:messageId` | Ya | Menghapus pesan milik user. |
+
+## Compile and run the project
+>>>>>>> Stashed changes
 
 ```bash
 # development
