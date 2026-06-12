@@ -8,6 +8,7 @@ import {
 
 export class RegisterDto {
   @ApiProperty({
+    description: 'Nama lengkap user.',
     example: 'John Doe',
   })
   @IsString()
@@ -15,6 +16,7 @@ export class RegisterDto {
   name: string;
 
   @ApiProperty({
+    description: 'Username unik user yang dipakai pada link publik.',
     example: 'johnz11',
   })
   @IsString()
@@ -22,6 +24,7 @@ export class RegisterDto {
   username: string;
 
   @ApiProperty({
+    description: 'Email unik user.',
     example: 'john.doe@example.com',
   })
   @IsEmail()
@@ -29,6 +32,8 @@ export class RegisterDto {
   email: string;
 
   @ApiProperty({
+    description:
+      'Password kuat dengan huruf besar, huruf kecil, angka, dan simbol.',
     example: 'StrongPassword123!',
   })
   @IsStrongPassword({

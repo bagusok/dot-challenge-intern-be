@@ -18,7 +18,9 @@ async function bootstrap() {
 
   const config = new DocumentBuilder()
     .setTitle('Dot Challenge Intern API')
-    .setDescription('API documentation for Dot Challenge Intern backend')
+    .setDescription(
+      'Dokumentasi API untuk aplikasi anonymous chat seperti NGL. User dapat membuat pertanyaan, menerima pesan anonim, dan melihat pesan yang masuk.',
+    )
     .setVersion('1.0')
     .addBearerAuth(
       {

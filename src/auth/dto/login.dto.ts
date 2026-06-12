@@ -3,12 +3,14 @@ import { IsEmail, IsStrongPassword } from 'class-validator';
 
 export class LoginDto {
   @ApiProperty({
-    example: 'John.doe@example.com',
+    description: 'Email user yang sudah terdaftar.',
+    example: 'john.doe@example.com',
   })
   @IsEmail()
   email: string;
 
   @ApiProperty({
+    description: 'Password akun user.',
     example: 'StrongPassword123!',
   })
   @IsStrongPassword()

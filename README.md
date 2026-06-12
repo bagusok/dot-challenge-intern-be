@@ -12,7 +12,7 @@ yaitu:
 - Project dibagi per fitur, misalnya `auth`, `messages`, `users`.
 - Bagian `controller` menerima request dari client.
 - Bagian `service` mengerjakan logika utama.
-- Bagian `prisma` dipakai untuk akses database.
+- Bagian `database` dipakai untuk akses database dengan Drizzle ORM.
 - Bagian `common` dipakai untuk hal umum seperti error handler, decorator, dan format response.
 
 Kenapa saya pilih pattern ini:
@@ -27,19 +27,17 @@ Kenapa saya pilih pattern ini:
 
 ```bash
 $ npm install
+$ npm run db:migrate
 ```
 
 ## Compile and run the project
 
 ```bash
 # development
-$ npm run start
-
-# watch mode
-$ npm run start:dev
+$ npm run dev
 
 # production mode
-$ npm run start:prod
+$ npm run start
 ```
 
 ## Run tests

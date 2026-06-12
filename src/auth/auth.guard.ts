@@ -5,16 +5,18 @@ import {
   UnauthorizedException,
 } from '@nestjs/common';
 import { JwtService } from '@nestjs/jwt';
+import { eq } from 'drizzle-orm';
 import { Request } from 'express';
 import { AuthenticatedRequest } from 'src/common/decorators/user.decorator';
 import { JwtPayload } from 'src/common/types/jwt.type';
-import { PrismaService } from 'src/prisma/prisma.service';
+import { DatabaseService } from 'src/database/database.service';
+import { users } from 'src/database/schema';
 
 @Injectable()
 export class AuthGuard implements CanActivate {
   constructor(
     private readonly jwtService: JwtService,
-    private readonly prismaService: PrismaService,
+    private readonly databaseService: DatabaseService,
   ) {}
 
   async canActivate(context: ExecutionContext): Promise<boolean> {
@@ -30,16 +32,17 @@ export class AuthGuard implements CanActivate {
         throw new UnauthorizedException();
       }
 
-      const user = await this.prismaService.users.findUnique({
-        where: { id: String(payload.id) },
-        select: {
-          id: true,
-          name: true,
-          email: true,
-          createdAt: true,
-          updatedAt: true,
-        },
-      });
+      const user = await this.databaseService.db
+        .select({
+          id: users.id,
+          name: users.name,
+          email: users.email,
+          createdAt: users.createdAt,
+          updatedAt: users.updatedAt,
+        })
+        .from(users)
+        .where(eq(users.id, String(payload.id)))
+        .get();
 
       if (!user) {
         throw new UnauthorizedException();
